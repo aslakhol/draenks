@@ -1,3 +1,4 @@
+import IngredientAmount from "@/features/volumeUnit/IngredientAmount";
 import Loading from "@/components/Loading";
 import Modal from "@/components/Modal/Modal";
 import { trpc } from "@/utils/trpc";
@@ -30,7 +31,10 @@ const DisplayDrinkModal = (props: DisplayDrinkModalProps) => {
                   {ingredient.ingredient.ingredientName}
                 </td>
                 <td className="whitespace-nowrap py-4 px-3 text-sm text-gray-500">
-                  {ingredient.amount} {ingredient.unit}
+                  <IngredientAmount
+                    amount={ingredient.amount}
+                    unit={ingredient.unit}
+                  />
                 </td>
               </tr>
             ))}
