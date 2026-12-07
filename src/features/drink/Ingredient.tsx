@@ -1,3 +1,4 @@
+import IngredientAmount from "@/features/volumeUnit/IngredientAmount";
 import { useState } from "react";
 import DisplayIngredientModal from "../ingredients/components/DisplayIngredientModal";
 import { MeasurementUnit } from "../../backend/utils/zod";
@@ -29,7 +30,7 @@ const Ingredient = (props: IngredientProps) => {
         </td>
 
         <td className="whitespace-nowrap py-4 px-3 text-sm text-gray-500">
-          {ingredient.amount} {ingredient.unit}
+          <IngredientAmount amount={ingredient.amount} unit={ingredient.unit} />
         </td>
       </tr>
       <DisplayIngredientModal
